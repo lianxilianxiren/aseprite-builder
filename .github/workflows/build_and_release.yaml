@@ -124,7 +124,7 @@ jobs:
             -DOPENSSL_USE_STATIC_LIBS=ON \
             -DSKIA_LIBRARY_DIR=$(realpath skia/out/Release-$skia_arch)
       - name: Compiling
-        shell: bash
+        shell: pwsh
         working-directory: aseprite
         run: |
           cd build && ninja
