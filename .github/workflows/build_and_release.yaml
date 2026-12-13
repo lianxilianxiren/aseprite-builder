@@ -25,13 +25,16 @@ jobs:
       download-link: ${{ steps.aseprite-link.outputs.download-link }}
       release-tag: ${{ steps.aseprite-link.outputs.release-tag }}
     steps:
-      - name: Fetch Aseprite release link
+      - name: Fetch Aseprite latest release tag via gh
         id: aseprite-link
-        uses: a1393323447/fetch-release@main
-        with:
-          group: aseprite
-          repo: aseprite
-          match: Aseprite-.*?-Source.zip
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=$(gh release view --repo aseprite/aseprite --json tagName -q .tagName)
+          echo "release-tag=$TAG" >> "$GITHUB_OUTPUT"
+          DOWNLOAD_LINK="https://github.com/aseprite/aseprite/releases/download/${TAG}/Aseprite-${TAG}-Source.zip"
+          echo "download-link=$DOWNLOAD_LINK" >> "$GITHUB_OUTPUT"
 
   create-release:
     name: Create Release
@@ -160,7 +163,6 @@ jobs:
             data_dir=Aseprite.app/Contents/Resources/data
           fi
 
-          # 修正：ENABLE_I18N_STRINGS=ON 时，CMake 克隆到 data/strings.git
           strings_dir="$data_dir/strings.git"
           translation_found=false
 
