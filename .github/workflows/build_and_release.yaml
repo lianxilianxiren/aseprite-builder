@@ -68,7 +68,7 @@ jobs:
     steps:
       - name: Install Dependencies
         if: runner.os == 'Linux'
-        shell: bash
+        shell: pwsh
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y \
@@ -77,12 +77,12 @@ jobs:
             libfontconfig1-dev
       - uses: actions/checkout@v7
       - name: Install Aseprite
-        shell: bash
+        shell: pwsh
         run: |
           git clone --recurse-submodules -j8 https://github.com/aseprite/aseprite --branch ${{ needs.fetch-aseprite-info.outputs.release-tag }}
       - name: Install Skia
         working-directory: aseprite
-        shell: bash
+        shell: pwsh
         run: |
           if [[ "${{ runner.os }}" == "Windows" ]] ; then
             choco install wget -y --no-progress
@@ -99,7 +99,7 @@ jobs:
       - uses: ilammy/msvc-dev-cmd@v1.13.0
         if: runner.os == 'Windows'
       - name: Generating Makefiles
-        shell: bash
+        shell: pwsh
         working-directory: aseprite
         run: |
           export enable_ccache=off
@@ -130,11 +130,11 @@ jobs:
           cd build && ninja
       - name: Clean Up Build folder
         working-directory: aseprite/build/bin
-        shell: bash
+        shell: pwsh
         run: find . -mindepth 1 ! \( -name 'aseprite' -o -name 'aseprite.exe' -o -name 'data' -prune -o -name 'Aseprite.app' -prune \) -exec rm -rf {} +
       - name: Verify bundled translations
         working-directory: aseprite/build/bin
-        shell: bash
+        shell: pwsh
         run: |
           data_dir=data
           if [[ "$RUNNER_OS" == "macOS" ]]; then
@@ -164,7 +164,7 @@ jobs:
         if: runner.os == 'Linux'
         timeout-minutes: 2
         working-directory: aseprite/build/bin
-        shell: bash
+        shell: pwsh
         run: bash "$GITHUB_WORKSPACE/.github/scripts/verify-linux.sh"
       - name: Create ZIP archive
         if: runner.os != 'macOS'
@@ -174,7 +174,7 @@ jobs:
         if: runner.os == 'macOS'
         timeout-minutes: 10
         working-directory: aseprite/build/bin
-        shell: bash
+        shell: pwsh
         env:
           ARCHIVE_NAME: Aseprite-${{ needs.fetch-aseprite-info.outputs.release-tag }}-${{ runner.os }}.zip
         run: bash "$GITHUB_WORKSPACE/.github/scripts/package-macos.sh" "$ARCHIVE_NAME"
