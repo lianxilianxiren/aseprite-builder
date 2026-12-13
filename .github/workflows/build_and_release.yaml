@@ -160,7 +160,8 @@ jobs:
             data_dir=Aseprite.app/Contents/Resources/data
           fi
 
-          strings_dir="$data_dir/strings"
+          # 修正：ENABLE_I18N_STRINGS=ON 时，CMake 克隆到 data/strings.git
+          strings_dir="$data_dir/strings.git"
           translation_found=false
 
           for translation in "$strings_dir"/*.ini; do
