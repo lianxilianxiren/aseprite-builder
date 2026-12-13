@@ -91,7 +91,9 @@ jobs:
         shell: bash
         run: |
           if [[ "${{ runner.os }}" == "Windows" ]] ; then
-            curl -L -o Skia-Windows-Release-x64.zip https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Windows-Release-x64.zip
+            choco install unzip -y --no-progress
+            choco install wget -y --no-progress
+            wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Windows-Release-x64.zip
             7z x Skia-Windows-Release-x64.zip -oskia -y
           elif [[ "${{ runner.os }}" == "macOS" ]] ; then
             curl -L -o Skia-macOS-Release-arm64.zip https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-macOS-Release-arm64.zip
